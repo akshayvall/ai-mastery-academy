@@ -163,12 +163,15 @@ const UnitEngine = {
         const escape = LearningEngine.escapeHtml;
         const index = units.indexOf(unit);
         const step = state.step;
+        const showReturnTrace = step === 'learn' && moduleId === ReturnTrace.moduleId && unit.id === ReturnTrace.unitId;
         let body;
         if (step === 'learn') {
-            body = `<div class="unit-prose">${unit.paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}</div>
+            const reading = `<div class="unit-prose">${unit.paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}</div>
                 <figure class="unit-trace"><figcaption>Follow the idea</figcaption><ol>
                 ${unit.trace.map(node => `<li><strong>${escape(node.label)}</strong><span>${escape(node.detail)}</span></li>`).join('')}</ol></figure>
-                <section class="unit-example"><h2>${escape(unit.example.title)}</h2><p>${escape(unit.example.text)}</p></section>
+                <section class="unit-example"><h2>${escape(unit.example.title)}</h2><p>${escape(unit.example.text)}</p></section>`;
+            body = `${showReturnTrace ? `${ReturnTrace.render()}<details class="trace-reading"><summary>Read the original MapleDesk walkthrough</summary>${reading}</details>
+                <p>The next prediction uses the delivery desk passage, D2.</p>` : reading}
                 <button class="btn-primary" data-unit-action="step" data-step="try">Try it yourself</button>`;
         } else if (step === 'try') {
             body = `<p>Use what you just learned. Choose an answer, then inspect the feedback.</p>
@@ -208,6 +211,7 @@ const UnitEngine = {
                 </details>
                 <p id="unitSaveStatus" class="unit-meta" role="status"></p>
             </article>`;
+        if (showReturnTrace) ReturnTrace.bind(document.querySelector('#unitView .unit-body'));
         this.saveNotice();
         document.getElementById('content').scrollTop = 0;
         document.getElementById('unitTitle').focus({ preventScroll: true });
@@ -277,6 +281,10 @@ const UnitEngine = {
         primary.innerHTML = `<p class="mastery-eyebrow">Your path</p><h2 id="today-title">${unit ? escape(hasStarted ? unit.title : 'Understand AI. Then build with it.') : 'Your selected route checks are complete'}</h2>
             <p>${unit ? escape(hasStarted ? unit.outcome : 'Start with one useful idea. No coding, account or subscription needed.') : 'Your local checks and explanations are saved. Try the deeper labs and get feedback on a changed task before claiming mastery.'}</p>
             ${unit ? `<a class="btn-primary" href="${this.route(currentId, unit.id, state?.unitId === unit.id ? state.step : 'learn')}">${hasStarted ? 'Continue learning' : 'Start here'}</a>` : '<a class="btn-primary" href="#build">Explore the labs</a>'}
+            <a class="trace-invitation" href="${this.route(ReturnTrace.moduleId, ReturnTrace.unitId)}">
+                <strong>Trace a wrong answer <span aria-hidden="true">→</span></strong>
+                <span>One return policy, two ways to get it wrong. Switch the evidence and find the first failure.</span>
+            </a>
             <div class="unit-secondary"><a href="#learn" data-destination="learn">Browse all modules</a><button type="button" data-mastery-action="open-diagnostic">Optional placement check</button></div>`;
         const renderModule = id => {
             const units = this.content().modules[id].filter(item => !item.optional);

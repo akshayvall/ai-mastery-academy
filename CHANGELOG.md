@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Trace a wrong answer - December 2, 2026
+- Path now links directly to the return-window comparison. Switch between missing and contradicted evidence, then diagnose a new ferry timetable case with unscored feedback. Original checks and saved drafts remain compatible. Offline shell: `2026-12-evidence-1`.
+
 ### Eval workshop and curated readings - November 26, 2026
 - Added an offline PM Evals workshop on failure discovery, measurement and choosing a fix. Existing assessments and progress are unchanged. The advanced lab now defaults to synthetic, credential-free checks.
 - Selected four optional, revision-pinned readings from 14 suggested repos and one bonus. The local PRD records all selection decisions. Offline shell release: `2026-11-learning-4`.

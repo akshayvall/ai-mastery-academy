@@ -24,6 +24,10 @@ Parent project context: [`../SESSION_CONTEXT.md`](../SESSION_CONTEXT.md).
 
 ## Log
 
+## 2026-12-02 — Return-window evidence comparison (agent: copilot-app)
+- The Path page links to an interactive MapleDesk trace in the first retrieval lesson. The new ferry exercise provides feedback without updating a learner record. The original prediction, library check and saved explanation retain their IDs and meaning.
+- Existing assessments keep their data version. The separately versioned offline shell is `2026-12-evidence-1`. The comparison was exercised offline in Edge at phone and desktop sizes; this is software evidence, not a measured learner outcome.
+
 ## 2026-11-25 - Claude FDE companion and repository rescan
 - Reviewed the public Anthropic partner path. Phase 0 maps its foundations, building and pilot-delivery courses to the academy. Lab lists two original Discovery → Ship electives; partner enrollment and certification remain external.
 - Kept the existing assessment data version: the two units are additive. Changed the offline asset release to `2026-11-learning-3`.

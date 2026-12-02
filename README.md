@@ -27,8 +27,11 @@ The 39 diagram instances have compact explanations, explicit source caveats and
 optional detailed SVGs. Progress contains integrated PM/Builder dossiers and the
 source-review queue. Real-learner validation remains separate from software validation.
 
-Release: `2026-11-learning-4`. Local review: http://127.0.0.1:8911/ when the preview
-server is running. See [implementation disposition](docs/AI_ACADEMY_WORLD_CLASS_PRD_2026-11-10.md#24-full-local-rollout-after-explicit-approval).
+Release: `2026-12-evidence-1`. From Path, choose **Trace a wrong answer** to
+[compare two retrieval traces](./#phase4-memory-rag?unit=find-the-first-failure&step=learn).
+Switch the passage, inspect the unchanged answer, then diagnose a new ferry
+timetable case. The comparison and extra practice do not award mastery or
+replace the original checks. See [November implementation disposition](docs/AI_ACADEMY_WORLD_CLASS_PRD_2026-11-10.md#24-full-local-rollout-after-explicit-approval).
 Additional maintainer evidence lives at `..\specs\001-ai-academy-learning\evidence.md`
 in the parent workspace; it is not part of this published repository.
 
